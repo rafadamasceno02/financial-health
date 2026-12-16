@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101010">
+  <meta name="theme-color" content="#f8f5f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Pipi FINtech</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,278 +13,74 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="app">
-
   <header class="topbar">
     <div class="brand">Pipi <span>FINtech.</span></div>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button class="nav-button active" data-view="dashboardView">Visão geral</button>
+      <button class="nav-button" data-view="reservationsView">Minhas reservas</button>
+    </nav>
     <button class="icon-button" id="settingsButton" aria-label="Configurações">⚙</button>
   </header>
 
   <main>
-
-    <section class="welcome">
-      <div>
-        <p class="eyebrow" id="currentDate">SEU CONTROLE FINANCEIRO</p>
-        <h1>Olá! <span>Vamos organizar?</span></h1>
-        <p class="muted">Seu dinheiro em ordem, um dia de cada vez.</p>
-      </div>
-    </section>
-
-    <section class="kpi-grid">
-
-      <article class="kpi-card balance-card">
-        <div class="kpi-label">
-          <span>Saldo disponível</span>
-          <span class="kpi-icon">€</span>
+    <section id="dashboardView">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow" id="currentDate">SEU CONTROLE FINANCEIRO</p>
+          <h1>Olá! <span>Vamos organizar?</span></h1>
+          <p class="muted">Seu dinheiro em ordem, um dia de cada vez.</p>
         </div>
-        <div class="kpi-value" id="currentBalance">€ 0,00</div>
-        <p class="kpi-description">Dinheiro disponível para usar</p>
-      </article>
-
-      <article class="kpi-card daily-card">
-        <div class="kpi-label">
-          <span>Limite por dia</span>
-          <span class="kpi-icon">◷</span>
-        </div>
-        <div class="kpi-value" id="dailyBudget">€ 0,00</div>
-        <p class="kpi-description" id="dailyDescription">Disponível até o fim do mês</p>
-      </article>
-
-      <article class="kpi-card">
-        <div class="kpi-label">
-          <span>Supérfluos disponíveis</span>
-          <span class="kpi-icon pink">♡</span>
-        </div>
-        <div class="kpi-value pink" id="superfluousBalance">€ 0,00</div>
-        <p class="kpi-description" id="superfluousDescription">Orçamento restante do mês</p>
-        <div class="progress-track">
-          <div id="superfluousProgress"></div>
-        </div>
-      </article>
-
-      <article class="kpi-card travel-card">
-        <div class="kpi-label">
-          <span>Reserva viagem</span>
-          <span class="kpi-icon pink">✈</span>
-        </div>
-        <div class="kpi-value pink" id="travelBalance">€ 0,00</div>
-        <p class="kpi-description">Acumulado até agora</p>
-      </article>
-
-    </section>
-
-    <section class="quick-actions">
-      <button class="action-button expense-action" id="addExpense">
-        <span>−</span>
-        Registrar gasto
-      </button>
-      <button class="action-button income-action" id="addIncome">
-        <span>+</span>
-        Recebi dinheiro
-      </button>
-      <button class="action-button travel-action" id="addTravel">
-        <span>✈</span>
-        Guardar para viagem
-      </button>
-    </section>
-
-    <section class="content-grid">
-
-      <section class="panel">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">SEU DINHEIRO</p>
-            <h2>Contas do mês</h2>
-          </div>
-          <button class="text-button" id="addBill">+ Adicionar</button>
-        </div>
-        <div id="billsList"></div>
       </section>
 
-      <section class="panel">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">ACOMPANHAMENTO</p>
-            <h2>Movimentações recentes</h2>
-          </div>
-          <span class="month-label" id="monthLabel"></span>
-        </div>
-        <div id="transactionsList"></div>
+      <section class="kpi-grid">
+        <article class="kpi-card balance-card"><div class="kpi-label"><span>Saldo disponível</span><span class="kpi-icon">€</span></div><div class="kpi-value" id="currentBalance">€ 0,00</div><p class="kpi-description">Dinheiro disponível para usar</p></article>
+        <article class="kpi-card daily-card"><div class="kpi-label"><span>Limite por dia</span><span class="kpi-icon">◷</span></div><div class="kpi-value" id="dailyBudget">€ 0,00</div><p class="kpi-description" id="dailyDescription">Disponível até o fim do mês</p></article>
+        <article class="kpi-card"><div class="kpi-label"><span>Supérfluos disponíveis</span><span class="kpi-icon pink">♡</span></div><div class="kpi-value pink" id="superfluousBalance">€ 0,00</div><p class="kpi-description" id="superfluousDescription">Orçamento restante do mês</p><div class="progress-track"><div id="superfluousProgress"></div></div></article>
+        <article class="kpi-card travel-card"><div class="kpi-label"><span>Reserva viagem</span><span class="kpi-icon pink">✈</span></div><div class="kpi-value pink" id="travelBalance">€ 0,00</div><p class="kpi-description">Acumulado até agora</p></article>
       </section>
 
+      <section class="quick-actions">
+        <button class="action-button expense-action" id="addExpense"><span>−</span>Registrar gasto</button>
+        <button class="action-button income-action" id="addIncome"><span>+</span>Recebi dinheiro</button>
+        <button class="action-button travel-action" id="addTravel"><span>✈</span>Guardar para viagem</button>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">SEU DINHEIRO</p><h2>Contas do mês</h2></div><button class="text-button" id="addBill">+ Adicionar</button></div><div id="billsList"></div></section>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>Movimentações recentes</h2></div><span class="month-label" id="monthLabel"></span></div><div id="transactionsList"></div></section>
+      </section>
+
+      <section class="panel budget-panel"><div class="panel-heading"><div><p class="eyebrow">PLANEJAMENTO</p><h2>Seu orçamento</h2></div><button class="text-button" id="editBudget">Editar</button></div><div class="budget-details"><div><span>Orçamento de supérfluos</span><strong id="budgetTotal">€ 0,00</strong></div><div><span>Gasto no mês</span><strong id="budgetSpent">€ 0,00</strong></div><div><span>Meta mensal da viagem</span><strong id="travelGoal">€ 0,00</strong></div></div></section>
+      <section class="panel history-panel"><div class="panel-heading"><div><p class="eyebrow">HISTÓRICO</p><h2>Todos os lançamentos</h2></div></div><div id="fullHistory"></div></section>
     </section>
 
-    <section class="panel budget-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">PLANEJAMENTO</p>
-          <h2>Seu orçamento</h2>
-        </div>
-        <button class="text-button" id="editBudget">Editar</button>
-      </div>
-
-      <div class="budget-details">
-        <div>
-          <span>Orçamento de supérfluos</span>
-          <strong id="budgetTotal">€ 0,00</strong>
-        </div>
-        <div>
-          <span>Gasto no mês</span>
-          <strong id="budgetSpent">€ 0,00</strong>
-        </div>
-        <div>
-          <span>Meta mensal da viagem</span>
-          <strong id="travelGoal">€ 0,00</strong>
-        </div>
-      </div>
+    <section id="reservationsView" class="hidden">
+      <section class="welcome reservations-welcome"><div><p class="eyebrow">SEUS PLANOS</p><h1>Minhas <span>reservas.</span></h1><p class="muted">Separe dinheiro para cada objetivo e acompanhe seus aportes.</p></div><button class="primary-button new-reservation-button" id="addReservation">+ Nova reserva</button></section>
+      <div class="reservation-summary" id="reservationSummary"></div>
+      <div class="reservation-grid" id="reservationsList"></div>
     </section>
 
-    <section class="panel history-panel">
-      <div class="panel-heading">
-        <div>
-          <p class="eyebrow">HISTÓRICO</p>
-          <h2>Todos os lançamentos</h2>
-        </div>
-      </div>
-      <div id="fullHistory"></div>
-    </section>
-
-    <footer>
-      <div class="brand small-brand">Pipi <span>FINtech.</span></div>
-      <p>Feito para cuidar do seu dinheiro.</p>
-      <button id="backupButton" class="text-button">Exportar backup dos dados ↗</button>
-    </footer>
-
+    <footer><div class="brand small-brand">Pipi <span>FINtech.</span></div><p>Feito para cuidar do seu dinheiro.</p><button id="backupButton" class="text-button">Exportar backup dos dados ↗</button></footer>
   </main>
 </div>
 
 <!-- MODAL DE MOVIMENTAÇÃO -->
-
-<div class="modal hidden" id="transactionModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <div>
-        <p class="eyebrow" id="transactionEyebrow">NOVA MOVIMENTAÇÃO</p>
-        <h2 id="transactionTitle">Registrar gasto</h2>
-      </div>
-      <button class="close-button" data-close="transactionModal">×</button>
-    </div>
-
-    <form id="transactionForm">
-      <input type="hidden" id="transactionType">
-
-      <label>
-        Descrição
-        <input id="description" type="text" placeholder="Ex: Mercado, café..." maxlength="100" required>
-      </label>
-
-      <label>
-        Valor (€)
-        <input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
-      </label>
-
-      <label id="categoryField">
-        Categoria
-        <select id="category">
-          <option value="superfluous">Supérfluos</option>
-          <option value="mandatory">Gastos obrigatórios</option>
-        </select>
-      </label>
-
-      <label>
-        Data
-        <input id="transactionDate" type="date" required>
-      </label>
-
-      <button type="submit" class="primary-button full-button" id="saveTransaction">
-        Salvar movimentação
-      </button>
-      <p class="form-message" id="transactionMessage"></p>
-    </form>
-  </div>
-</div>
+<div class="modal hidden" id="transactionModal"><div class="modal-box"><div class="modal-heading"><div><p class="eyebrow" id="transactionEyebrow">NOVA MOVIMENTAÇÃO</p><h2 id="transactionTitle">Registrar gasto</h2></div><button class="close-button" data-close="transactionModal">×</button></div><form id="transactionForm"><input type="hidden" id="transactionType"><label>Descrição<input id="description" type="text" placeholder="Ex: Mercado, café..." maxlength="100" required></label><label>Valor (€)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label><label id="categoryField">Categoria<select id="category"><option value="superfluous">Supérfluos</option><option value="mandatory">Gastos obrigatórios</option></select></label><label>Data<input id="transactionDate" type="date" required></label><button type="submit" class="primary-button full-button" id="saveTransaction">Salvar movimentação</button><p class="form-message" id="transactionMessage"></p></form></div></div>
 
 <!-- MODAL DE CONTAS -->
-
-<div class="modal hidden" id="billModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <div>
-        <p class="eyebrow">CONTAS RECORRENTES</p>
-        <h2>Adicionar conta</h2>
-      </div>
-      <button class="close-button" data-close="billModal">×</button>
-    </div>
-
-    <form id="billForm">
-      <label>
-        Nome da conta
-        <input id="billName" type="text" placeholder="Ex: Aluguel" maxlength="60" required>
-      </label>
-
-      <label>
-        Valor mensal (€)
-        <input id="billAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required>
-      </label>
-
-      <label>
-        Dia do vencimento
-        <input id="billDay" type="number" min="1" max="31" placeholder="Ex: 5" required>
-      </label>
-
-      <button type="submit" class="primary-button full-button">Salvar conta</button>
-      <p class="form-message" id="billMessage"></p>
-    </form>
-  </div>
-</div>
+<div class="modal hidden" id="billModal"><div class="modal-box"><div class="modal-heading"><div><p class="eyebrow">CONTAS RECORRENTES</p><h2>Adicionar conta</h2></div><button class="close-button" data-close="billModal">×</button></div><form id="billForm"><label>Nome da conta<input id="billName" type="text" placeholder="Ex: Aluguel" maxlength="60" required></label><label>Valor mensal (€)<input id="billAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label><label>Dia do vencimento<input id="billDay" type="number" min="1" max="31" placeholder="Ex: 5" required></label><button type="submit" class="primary-button full-button">Salvar conta</button><p class="form-message" id="billMessage"></p></form></div></div>
 
 <!-- MODAL DE CONFIGURAÇÕES -->
+<div class="modal hidden" id="settingsModal"><div class="modal-box"><div class="modal-heading"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h2>Configurações</h2></div><button class="close-button" data-close="settingsModal">×</button></div><form id="settingsForm"><label>Saldo inicial disponível (€)<input id="initialBalance" type="number" min="0" step="0.01"></label><label>Reserva inicial da viagem (€)<input id="initialTravel" type="number" min="0" step="0.01"></label><label>Orçamento mensal de supérfluos (€)<input id="monthlyBudget" type="number" min="0" step="0.01"></label><label>Meta mensal para viagem (€)<input id="monthlyTravelGoal" type="number" min="0" step="0.01"></label><label>Aparência<select id="themeSelect"><option value="light">Claro · Off-white e rosa</option><option value="dark">Escuro · Preto e rosa</option></select></label><button type="submit" class="primary-button full-button">Salvar configurações</button><p class="form-message" id="settingsMessage"></p></form><div class="settings-warning">Os valores iniciais representam o dinheiro que ela já possui antes de começar a usar o aplicativo. Não devem ser atualizados a cada mês.</div></div></div>
 
-<div class="modal hidden" id="settingsModal">
-  <div class="modal-box">
-    <div class="modal-heading">
-      <div>
-        <p class="eyebrow">PERSONALIZAÇÃO</p>
-        <h2>Configurações</h2>
-      </div>
-      <button class="close-button" data-close="settingsModal">×</button>
-    </div>
+<!-- MODAL DE NOVA RESERVA -->
+<div class="modal hidden" id="reservationModal"><div class="modal-box"><div class="modal-heading"><div><p class="eyebrow">NOVO OBJETIVO</p><h2>Criar reserva</h2></div><button class="close-button" data-close="reservationModal">×</button></div><form id="reservationForm"><label>Nome da reserva<input id="reservationName" type="text" maxlength="60" placeholder="Ex: Viagem para Paris" required></label><label>Valor da meta (€)<input id="reservationTarget" type="number" min="0.01" step="0.01" placeholder="0,00" required></label><button type="submit" class="primary-button full-button">Criar reserva</button><p class="form-message" id="reservationMessage"></p></form></div></div>
 
-    <form id="settingsForm">
-
-      <label>
-        Saldo inicial disponível (€)
-        <input id="initialBalance" type="number" min="0" step="0.01">
-      </label>
-
-      <label>
-        Reserva inicial da viagem (€)
-        <input id="initialTravel" type="number" min="0" step="0.01">
-      </label>
-
-      <label>
-        Orçamento mensal de supérfluos (€)
-        <input id="monthlyBudget" type="number" min="0" step="0.01">
-      </label>
-
-      <label>
-        Meta mensal para viagem (€)
-        <input id="monthlyTravelGoal" type="number" min="0" step="0.01">
-      </label>
-
-      <button type="submit" class="primary-button full-button">Salvar configurações</button>
-      <p class="form-message" id="settingsMessage"></p>
-    </form>
-
-    <div class="settings-warning">
-      Os valores iniciais representam o dinheiro que ela já possui antes de começar a usar o aplicativo. Não devem ser atualizados a cada mês.
-    </div>
-  </div>
-</div>
+<!-- MODAL DE APORTE -->
+<div class="modal hidden" id="contributionModal"><div class="modal-box"><div class="modal-heading"><div><p class="eyebrow">ADICIONAR DINHEIRO</p><h2>Novo aporte</h2><p class="modal-subtitle" id="contributionReservationName"></p></div><button class="close-button" data-close="contributionModal">×</button></div><form id="contributionForm"><input type="hidden" id="contributionReservationId"><label>Valor do aporte (€)<input id="contributionAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label><label>Data<input id="contributionDate" type="date" required></label><button type="submit" class="primary-button full-button">Adicionar aporte</button><p class="form-message" id="contributionMessage"></p></form></div></div>
 
 <div class="toast" id="toast"></div>
-
 <script src="script.js"></script>
 </body>
 </html>
